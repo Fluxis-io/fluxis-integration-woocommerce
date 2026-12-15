@@ -130,8 +130,8 @@ msgid "You do not have permission to manage Fluxis."
 msgstr "Je hebt geen toestemming om Fluxis te beheren."
 
 #: src/Admin/SettingsPage.php:196
-msgid "The stored connection can no longer be decrypted (the site keys changed). Disconnect and pair this store again."
-msgstr "De opgeslagen koppeling kan niet meer worden ontsleuteld (de sitesleutels zijn gewijzigd). Ontkoppel en koppel deze winkel opnieuw."
+msgid "The stored connection can no longer be decrypted (the site keys changed). Create a new pairing code in Fluxis with Pair again (Settings › Integrations › this store) and enter it below. Your Fluxis settings are kept."
+msgstr "De opgeslagen koppeling kan niet meer worden ontsleuteld (de sitesleutels zijn gewijzigd). Maak in Fluxis een nieuwe koppelcode aan met Opnieuw koppelen (Instellingen › Koppelingen › deze winkel) en vul die hieronder in. Je instellingen in Fluxis blijven bewaard."
 
 #: src/Admin/SettingsPage.php:220
 #: src/Admin/SettingsPage.php:221

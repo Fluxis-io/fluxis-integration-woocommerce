@@ -849,6 +849,22 @@ if (! function_exists('wp_insert_term')) {
     }
 }
 
+if (! function_exists('get_term')) {
+    /**
+     * A term from WpStubState::$taxonomyTerms by its term_id, like get_term().
+     */
+    function get_term(int $termId, string $taxonomy = ''): ?object
+    {
+        foreach (WpStubState::$taxonomyTerms[$taxonomy] ?? [] as $term) {
+            if ((int) ($term->term_id ?? 0) === $termId) {
+                return $term;
+            }
+        }
+
+        return null;
+    }
+}
+
 if (! function_exists('get_terms')) {
     function get_terms(array $args = []): array
     {

@@ -33,6 +33,9 @@ defined('ABSPATH') || exit;
  * First import (protocol §15): POST /import/start starts the full product sync as
  * the tracked batch (origin "fluxis") unless a tracked batch is still running, and
  * GET /import/progress answers the tracked batch, whatever started it.
+ *
+ * Links (since 1.5.0): POST /links/verify answers whether the products, orders and
+ * categories Fluxis links to exist here with the same SKU or order number.
  */
 final class Routes
 {
@@ -112,6 +115,12 @@ final class Routes
         register_rest_route(self::NAMESPACE, '/import/progress', [
             'methods' => \WP_REST_Server::READABLE,
             'callback' => [$this, 'importProgress'],
+            'permission_callback' => [$this, 'permission'],
+        ]);
+
+        register_rest_route(self::NAMESPACE, '/links/verify', [
+            'methods' => \WP_REST_Server::CREATABLE,
+            'callback' => [$this, 'verifyLinks'],
             'permission_callback' => [$this, 'permission'],
         ]);
 
@@ -346,6 +355,23 @@ final class Routes
     public function importProgress(\WP_REST_Request $request): \WP_REST_Response
     {
         return new \WP_REST_Response(['protocol' => FLUXIS_WC_PROTOCOL, 'batch' => $this->firstImport()->progress()], 200);
+    }
+
+    /**
+     * POST /links/verify (since 1.5.0): whether the ids Fluxis links to exist in
+     * this shop with the same SKU, order number or category. Read-only.
+     */
+    public function verifyLinks(\WP_REST_Request $request): \WP_REST_Response
+    {
+        $body = $request->get_json_params();
+        $fields = LinkVerifier::errors($body);
+
+        if ($fields !== []) {
+            return new \WP_REST_Response(['error' => 'validation_failed', 'message' => 'The request is invalid.', 'fields' => $fields], 422);
+        }
+
+        /** @var array<string, mixed> $body */
+        return new \WP_REST_Response(['protocol' => FLUXIS_WC_PROTOCOL] + (new LinkVerifier())->verify($body), 200);
     }
 
     public function disconnect(\WP_REST_Request $request): \WP_REST_Response

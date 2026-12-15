@@ -193,7 +193,7 @@ final class SettingsPage
         $this->renderNotices();
 
         if ($details !== null && ! $details['readable']) {
-            echo '<div class="notice notice-error"><p>' . esc_html__('The stored connection can no longer be decrypted (the site keys changed). Disconnect and pair this store again.', 'fluxis-for-woocommerce') . '</p></div>';
+            echo '<div class="notice notice-error"><p>' . esc_html__('The stored connection can no longer be decrypted (the site keys changed). Create a new pairing code in Fluxis with Pair again (Settings › Integrations › this store) and enter it below. Your Fluxis settings are kept.', 'fluxis-for-woocommerce') . '</p></div>';
         }
 
         if ($connected) {

@@ -229,7 +229,7 @@ msgid "You do not have permission to manage Fluxis."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:196
-msgid "The stored connection can no longer be decrypted (the site keys changed). Disconnect and pair this store again."
+msgid "The stored connection can no longer be decrypted (the site keys changed). Create a new pairing code in Fluxis with Pair again (Settings › Integrations › this store) and enter it below. Your Fluxis settings are kept."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:220

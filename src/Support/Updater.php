@@ -23,7 +23,7 @@ defined('ABSPATH') || exit;
  */
 final class Updater
 {
-    public const REPOSITORY = 'GeertGK/fluxis-wms-wordpress';
+    public const REPOSITORY = 'Fluxis-io/fluxis-integration-woocommerce';
 
     public const SLUG = 'fluxis-for-woocommerce';
 

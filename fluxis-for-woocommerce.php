@@ -9,7 +9,7 @@
  * Tested up to:         7.1
  * Requires PHP:         8.1
  * Requires Plugins:     woocommerce
- * Update URI:           https://github.com/GeertGK/fluxis-wms-wordpress
+ * Update URI:           https://github.com/Fluxis-io/fluxis-integration-woocommerce
  * Author:               Haste
  * Author URI:           https://fluxis.io
  * License:              GPL-2.0-or-later

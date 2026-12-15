@@ -27,7 +27,7 @@ jobs:
         run: echo "zip=$(bin/build-zip.sh)" >> "$GITHUB_OUTPUT"
 
       # The same zip once more without the version in its name, so
-      # https://github.com/GeertGK/fluxis-wms-wordpress/releases/latest/download/fluxis-for-woocommerce.zip
+      # https://github.com/Fluxis-io/fluxis-integration-woocommerce/releases/latest/download/fluxis-for-woocommerce.zip
       # always serves the newest release (Fluxis links to it for a first install).
       # The updater keeps reading the versioned asset.
       - name: Copy zip under a stable name
